@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukto Retail — Case Study & Project Portfolio | MD Badiuzzaman</title>
+  <meta name="description" content="Mukto Retail: End-to-end serverless Retailer KYC Document Management, Compliance BI & Real-Time Field Force GPS Tracking platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050914;
+      --bg-elevated: rgba(15, 23, 42, 0.72);
+      --card: rgba(20, 30, 50, 0.62);
+      --card-hover: rgba(26, 39, 64, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(16, 185, 129, 0.42);
+      --primary: #10B981;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #06B6D4;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --purple: #8B5CF6;
+      --amber: #F59E0B;
+      --danger: #EF4444;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.1) 0%, transparent 48%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle Tech Grid Overlay */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 9, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 14px var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #FFF; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #059669);
+      color: #04120C !important;
+      font-weight: 800 !important;
+      font-size: 0.84rem !important;
+      text-decoration: none;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 78px 0 46px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(125deg, #FFFFFF 15%, #34D399 58%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+    .hero-meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .meta-pill {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .meta-pill strong { color: #FFF; }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #04130D;
+      font-weight: 800;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-outline {
+      background: rgba(30, 41, 59, 0.65);
+      border-color: var(--border);
+      color: #F8FAFC;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(6, 182, 212, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+    .kpi-val {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFF;
+      margin-bottom: 6px;
+      letter-spacing: -0.6px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .kpi-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section { padding: 64px 0; }
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .sec-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Problem vs Solution */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .glass-box {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.25s;
+    }
+    .box-problem { border-top: 3px solid var(--danger); }
+    .box-solution { border-top: 3px solid var(--primary); }
+    .box-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #CBD5E1;
+    }
+    .li-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .li-red { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+    .li-green { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+
+    /* Interactive Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .filter-btn:hover { color: #FFF; border-color: rgba(6, 182, 212, 0.5); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #05130D;
+      border-color: transparent;
+    }
+
+    /* Bento Feature Cards */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: linear-gradient(160deg, rgba(26, 37, 58, 0.75), rgba(11, 18, 34, 0.9));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+    }
+    .feature-card.hidden-card { display: none; }
+    .feat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .feat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .feat-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    .feature-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #FFF;
+      line-height: 1.35;
+    }
+    .feature-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .feat-bullets {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feat-bullets li {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      padding-left: 14px;
+      position: relative;
+    }
+    .feat-bullets li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Visual Architecture Diagram */
+    .arch-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 24px;
+    }
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .arch-node {
+      background: rgba(8, 13, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arch-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .arch-node h4 { font-size: 0.98rem; font-weight: 800; color: #FFF; }
+    .arch-node p { font-size: 0.8rem; color: var(--muted); }
+    .arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .arch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: #E2E8F0;
+    }
+
+    /* Tech Stack Matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .stack-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stack-card h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tech-pill {
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    /* Impact & Highlights */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .impact-card {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .impact-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #6EE7B7;
+    }
+    .impact-card p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    /* Author / Footer Contact Card */
+    .author-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.1), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 24px;
+      padding: 36px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .author-info h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .author-role {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .author-bio {
+      max-width: 560px;
+      color: #CBD5E1;
+      font-size: 0.9rem;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0F172A;
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 992px) {
+      .kpi-grid, .arch-flow { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid, .stack-grid, .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding: 52px 0 32px; }
+      .split-grid, .kpi-grid, .bento-grid, .arch-flow, .stack-grid, .impact-grid {
+        grid-template-columns: 1fr;
+      }
+      .author-card { padding: 26px 20px; }
+      .btn { width: 100%; }
+      .hero-actions .btn, .contact-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Mukto Retail</span>
+      </a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#modules">Key Modules</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#impact">Impact</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="https://muktoretail.shop" target="_blank" rel="noopener noreferrer">
+        Live Portal ↗
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        Production Case Study • Web Portal &amp; Signed Android App
+      </div>
+      <h1><span class="grad-text">Mukto Retail</span><br />Retailer KYC &amp; Field Operations Platform</h1>
+      <p class="hero-sub">
+        An end-to-end, zero-infrastructure-cost digital onboarding, compliance auditing, automated reporting, and real-time field force GPS intelligence platform built for nationwide B2C telecom &amp; MFS distribution networks.
+      </p>
+
+      <div class="hero-meta-pills">
+        <span class="meta-pill"><strong>Role:</strong> Solo Product Architect &amp; Developer</span>
+        <span class="meta-pill"><strong>Platform:</strong> Web App + Native Android APK (v2.0)</span>
+        <span class="meta-pill"><strong>Stack:</strong> Cloudflare Workers/D1/R2 • Firebase • Leaflet • Java</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://muktoretail.shop" target="_blank" rel="noopener noreferrer">
+          🌐 Open Live Portal (muktoretail.shop)
+        </a>
+        <a class="btn btn-outline" href="#modules">
+          ⚡ Explore System Modules
+        </a>
+        <button class="btn btn-outline" type="button" onclick="copyPortfolioSummary()">
+          📋 Copy Executive Summary
+        </button>
+      </div>
+
+      <!-- HERO KPI STRIP -->
+      <div class="kpi-grid reveal">
+        <div class="kpi-card">
+          <div class="kpi-label">Infrastructure Cost</div>
+          <div class="kpi-val">$0 / mo</div>
+          <div class="kpi-desc">Engineered sustainably across Cloudflare, Firebase &amp; GitHub CI/CD free tiers</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Governance Hierarchy</div>
+          <div class="kpi-val">7-Tier RBAC</div>
+          <div class="kpi-desc">National Sales Head down to Distribution House &amp; Field Force roles</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SQL Optimization</div>
+          <div class="kpi-val">95% Fewer Reads</div>
+          <div class="kpi-desc">Local-sync CRUD &amp; indexed SQL unions prevent full-table scans</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Geospatial Analytics</div>
+          <div class="kpi-val">100m / 1Hr+</div>
+          <div class="kpi-desc">Haversine clustering detects multi-day stationary field dwell spots</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROBLEM VS SOLUTION -->
+  <section id="overview">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Business Context</span>
+        <h2 class="sec-title">Solving Real Distribution &amp; Compliance Bottlenecks</h2>
+        <p class="sec-sub">Built from real-world territory operations to replace fragmented paperwork, manual PDF merging, and blind field monitoring.</p>
+      </div>
+
+      <div class="split-grid reveal">
+        <div class="glass-box box-problem">
+          <div class="box-title">⚠️ Operational Challenges</div>
+          <ul class="check-list">
+            <li><span class="li-badge li-red">✕</span>Manual paper KYC collection and scattered messaging-app photos caused frequent compliance rejections and delays.</li>
+            <li><span class="li-badge li-red">✕</span>Hours wasted manually cropping NIDs, assembling 4-page KYC PDFs, and compiling standardized Excel sheets across distribution houses.</li>
+            <li><span class="li-badge li-red">✕</span>Expired trade licenses, invalid 10/13/17-digit NID entries, and missing retailer codes went undetected until audit review.</li>
+            <li><span class="li-badge li-red">✕</span>Distribution managers lacked real-time field force visibility and had no automated way to spot recurring non-productive dwell zones.</li>
+          </ul>
+        </div>
+
+        <div class="glass-box box-solution">
+          <div class="box-title">✅ The Mukto Retail Solution</div>
+          <ul class="check-list">
+            <li><span class="li-badge li-green">✓</span>Unified mobile-first portal and signed Android APK enforcing real-time validation at the exact point of field capture.</li>
+            <li><span class="li-badge li-green">✓</span>Automated client-side 4-point perspective cropping, NID merging, 4-page KYC PDF creation, 20-column Excel exports, and bulk ZIP PDFs.</li>
+            <li><span class="li-badge li-green">✓</span>Interactive 7-tier BI dashboard with live compliance ratios, exception-first Incomplete drill-downs, and document flagging workflows.</li>
+            <li><span class="li-badge li-green">✓</span>Zero-Cloudflare-quota Firebase GPS tracking with Leaflet Street/Satellite maps and automated 100m repeated-spot detection.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE MODULES BENTO GRID -->
+  <section id="modules">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Core Capabilities</span>
+        <h2 class="sec-title">Engineered Modules &amp; Product Features</h2>
+        <p class="sec-sub">Filter by functional area to inspect how Mukto Retail combines operations analytics, document automation, and mobile engineering.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" type="button" onclick="filterModules('all', this)">All Modules (6)</button>
+        <button class="filter-btn" type="button" onclick="filterModules('compliance', this)">Compliance &amp; BI</button>
+        <button class="filter-btn" type="button" onclick="filterModules('automation', this)">Docs &amp; Reporting</button>
+        <button class="filter-btn" type="button" onclick="filterModules('geospatial', this)">GPS &amp; Telemetry</button>
+        <button class="filter-btn" type="button" onclick="filterModules('devops', this)">Android &amp; DevOps</button>
+      </div>
+
+      <div class="bento-grid reveal">
+        <!-- Module 1 -->
+        <article class="feature-card" data-cat="compliance">
+          <div class="feat-top">
+            <div class="feat-icon">📊</div>
+            <span class="feat-pill">Compliance &amp; BI</span>
+          </div>
+          <h3>7-Tier RBAC &amp; Live Compliance Analytics</h3>
+          <p>Hierarchical access control from National Sales Head, Cluster Director, Regional Head, and RS-ops down to Multi-DH Officers and Field Force.</p>
+          <ul class="feat-bullets">
+            <li>Live KPI cards &amp; Chart.js completion ratio donut</li>
+            <li>Exception-first "Incomplete" drill-down counts per DH &amp; FF</li>
+            <li>Document update flagging &amp; multi-DH account switcher</li>
+          </ul>
+        </article>
+
+        <!-- Module 2 -->
+        <article class="feature-card" data-cat="compliance automation">
+          <div class="feat-top">
+            <div class="feat-icon">✂️</div>
+            <span class="feat-pill">Digitization</span>
+          </div>
+          <h3>Mobile Document Scanner &amp; Validation</h3>
+          <p>Client-side canvas engine delivering studio-grade document capture directly from field smartphones with zero server conversion lag.</p>
+          <ul class="feat-bullets">
+            <li>Dual-mode cropper: Normal (Photos) &amp; 4-Point Perspective (Docs)</li>
+            <li>Auto NID Front+Back merger with 10/13/17-digit check</li>
+            <li>Trade License expiry calendar with live Valid/Expired countdown</li>
+          </ul>
+        </article>
+
+        <!-- Module 3 -->
+        <article class="feature-card" data-cat="automation">
+          <div class="feat-top">
+            <div class="feat-icon">📑</div>
+            <span class="feat-pill">Reporting</span>
+          </div>
+          <h3>In-Portal PDF.js Viewer &amp; Bulk Automation</h3>
+          <p>Eliminates manual formatting by generating corporate-standard dossiers, hierarchical ZIP archives, and master Excel reports in seconds.</p>
+          <ul class="feat-bullets">
+            <li>Multi-page KYC PDF.js preview inside portal (no forced downloads)</li>
+            <li>Inline SQL editing for NID, TL Expiry &amp; Agent No. without re-upload</li>
+            <li>20-column Excel Export, Master Organogram Import &amp; Bulk ZIP PDFs</li>
+          </ul>
+        </article>
+
+        <!-- Module 4 -->
+        <article class="feature-card" data-cat="geospatial">
+          <div class="feat-top">
+            <div class="feat-icon">📍</div>
+            <span class="feat-pill">Geospatial</span>
+          </div>
+          <h3>Real-Time FF GPS Map &amp; 100m Spot Analyzer</h3>
+          <p>Decoupled real-time field tracking built on Firebase Realtime Database and Leaflet.js, consuming zero Cloudflare quota.</p>
+          <ul class="feat-bullets">
+            <li>Live Street &amp; Esri Satellite map with Moving/Stationary/Offline pins</li>
+            <li>Silent 15-min Android WorkManager background sync (9 AM–10 PM)</li>
+            <li>Haversine 100m clustering detecting multi-day 60+ min dwell zones</li>
+          </ul>
+        </article>
+
+        <!-- Module 5 -->
+        <article class="feature-card" data-cat="devops">
+          <div class="feat-top">
+            <div class="feat-icon">📡</div>
+            <span class="feat-pill">Observability</span>
+          </div>
+          <h3>Live Cloudflare Infrastructure Monitor</h3>
+          <p>Built-in Super Admin Bento dashboard querying Cloudflare GraphQL Analytics &amp; REST APIs for real-time quota governance.</p>
+          <ul class="feat-bullets">
+            <li>Tracks Workers daily requests, errors &amp; API round-trip latency</li>
+            <li>Monitors D1 read/write rows, DB size &amp; R2 Class A/B operations</li>
+            <li>Color-coded threshold alerts (Green / Amber / Red) &amp; Maintenance Mode</li>
+          </ul>
+        </article>
+
+        <!-- Module 6 -->
+        <article class="feature-card" data-cat="devops">
+          <div class="feat-top">
+            <div class="feat-icon">📱</div>
+            <span class="feat-pill">Android &amp; CI/CD</span>
+          </div>
+          <h3>Signed Native Android APK &amp; Forced Updates</h3>
+          <p>Custom Java Android wrapper with native OS bridges, automated GitHub Actions signed builds, and remote version enforcement.</p>
+          <ul class="feat-bullets">
+            <li>Auto-opens OS chooser popup for downloaded PDF &amp; Excel files</li>
+            <li>Unclosable Forced App Update mode detecting legacy APK versions</li>
+            <li>Universal Campaign Popup engine with role/area/schedule targeting</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & TECH STACK -->
+  <section id="architecture">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">System Design</span>
+        <h2 class="sec-title">Hybrid Serverless Architecture</h2>
+        <p class="sec-sub">Separating transactional KYC storage on Cloudflare from high-frequency GPS telemetry on Firebase guarantees reliability and zero monthly cost.</p>
+      </div>
+
+      <div class="arch-wrap reveal">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <span class="arch-step">01 • Client Layer</span>
+            <h4>Web Portal &amp; Signed APK</h4>
+            <p>Responsive Dark Glass UI, JS Bridge for camera/GPS, PDF.js viewer, client-side cropper &amp; WorkManager.</p>
+            <div class="arch-tags">
+              <span class="arch-tag">HTML5/JS</span>
+              <span class="arch-tag">Java APK</span>
+              <span class="arch-tag">Leaflet</span>
+            </div>
+          </div>
+
+          <div class="arch-node">
+            <span class="arch-step">02 • Edge Compute</span>
+            <h4>Cloudflare Workers API</h4>
+            <p>Custom domain serverless REST API handling RBAC auth, validation, metadata updates &amp; GraphQL telemetry.</p>
+            <div class="arch-tags">
+              <span class="arch-tag">Workers</span>
+              <span class="arch-tag">REST API</span>
+              <span class="arch-tag">GraphQL</span>
+            </div>
+          </div>
+
+          <div class="arch-node">
+            <span class="arch-step">03 • Core Data</span>
+            <h4>D1 SQL &amp; R2 Object Store</h4>
+            <p>Indexed SQLite tables for retailers &amp; organogram; 72-char dual-UUID unguessable R2 object keys for KYC files.</p>
+            <div class="arch-tags">
+              <span class="arch-tag">D1 SQLite</span>
+              <span class="arch-tag">R2 Storage</span>
+              <span class="arch-tag">UUID Lock</span>
+            </div>
+          </div>
+
+          <div class="arch-node">
+            <span class="arch-step">04 • Live Telemetry</span>
+            <h4>Firebase RTDB &amp; CI/CD</h4>
+            <p>Isolated real-time location feed &amp; 35-day auto-cleaned stay logs; automated permanent signed APK pipeline.</p>
+            <div class="arch-tags">
+              <span class="arch-tag">Firebase</span>
+              <span class="arch-tag">GitHub CI</span>
+              <span class="arch-tag">Zero Quota</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h4>Frontend &amp; Document Engine</h4>
+            <div class="pill-wrap">
+              <span class="tech-pill">HTML5 &amp; CSS3</span>
+              <span class="tech-pill">Vanilla JavaScript</span>
+              <span class="tech-pill">Bootstrap 5</span>
+              <span class="tech-pill">Chart.js</span>
+              <span class="tech-pill">PDF.js</span>
+              <span class="tech-pill">pdf-lib &amp; jsPDF</span>
+              <span class="tech-pill">SheetJS (XLSX)</span>
+              <span class="tech-pill">JSZip</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h4>Cloud, Backend &amp; Storage</h4>
+            <div class="pill-wrap">
+              <span class="tech-pill">Cloudflare Workers</span>
+              <span class="tech-pill">Cloudflare D1 SQL</span>
+              <span class="tech-pill">Cloudflare R2</span>
+              <span class="tech-pill">CF GraphQL API</span>
+              <span class="tech-pill">Firebase RTDB</span>
+              <span class="tech-pill">Custom DNS/SSL</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h4>Mobile, Maps &amp; DevOps</h4>
+            <div class="pill-wrap">
+              <span class="tech-pill">Android Java</span>
+              <span class="tech-pill">WebView JS Bridge</span>
+              <span class="tech-pill">WorkManager</span>
+              <span class="tech-pill">MediaStore &amp; FileProvider</span>
+              <span class="tech-pill">Leaflet.js &amp; Esri</span>
+              <span class="tech-pill">GitHub Actions CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASURABLE IMPACT -->
+  <section id="impact">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Engineering &amp; Operational Impact</span>
+        <h2 class="sec-title">Built for Scale, Speed &amp; Governance</h2>
+      </div>
+
+      <div class="impact-grid reveal">
+        <div class="impact-card">
+          <h4>💰 Zero Recurring Cloud Spend</h4>
+          <p>Strategically combined Cloudflare free tiers, Firebase Realtime Database, OpenStreetMap/Leaflet, and GitHub Actions to run nationwide operations at $0/month.</p>
+        </div>
+        <div class="impact-card">
+          <h4>⚡ High-Efficiency Database Design</h4>
+          <p>Local state synchronization for CRUD operations and indexed SQL union queries cut D1 read consumption by up to 95%, ensuring fast load times even on mobile networks.</p>
+        </div>
+        <div class="impact-card">
+          <h4>🔒 Security &amp; Lifecycle Control</h4>
+          <p>Secured sensitive KYC media behind unguessable 72-character dual-UUID R2 paths, enforced global Maintenance Mode controls, and built remote APK version enforcement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHOR & CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="author-card reveal">
+        <div class="author-info">
+          <h3>MD Badiuzzaman</h3>
+          <div class="author-role">Product Architect • Distribution Operations &amp; M&amp;E Enthusiast • MBA</div>
+          <p class="author-bio">
+            Bridging frontline B2C telecom distribution experience with full-stack automation, data monitoring, and practical serverless engineering. Open to discussions on Operations, Monitoring &amp; Evaluation (M&amp;E), Business Analysis, and Digital Transformation roles.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <!-- নিচের Email, LinkedIn এবং Phone আপনার আসল তথ্য দিয়ে পরিবর্তন করুন -->
+          <a class="btn btn-primary" href="mailto:badolrng@gmail.com">✉️ Email Me</a>
+          <a class="btn btn-outline" href="https://linkedin.com/in/badolrng" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+          <a class="btn btn-outline" href="https://muktoretail.shop" target="_blank" rel="noopener noreferrer">🚀 Live Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="yr"></span> MD Badiuzzaman • Portfolio Case Study for <strong>Mukto Retail</strong>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastBox">✓ Executive summary copied to clipboard!</div>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Interactive Module Filter
+    function filterModules(category, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.querySelectorAll(".feature-card").forEach(card => {
+        const cats = (card.getAttribute("data-cat") || "").split(" ");
+        if (category === "all" || cats.includes(category)) {
+          card.classList.remove("hidden-card");
+        } else {
+          card.classList.add("hidden-card");
+        }
+      });
+    }
+
+    // One-Click Copy Executive Summary for Recruiters
+    function copyPortfolioSummary() {
+      const text =
+        "Mukto Retail (muktoretail.shop) — Designed and deployed a zero-cost serverless Retailer KYC Document Management, Compliance BI, and Real-Time Field Force GPS Tracking platform (Cloudflare Workers/D1/R2, Firebase RTDB, Leaflet.js, and Signed Android APK v2.0 via GitHub Actions). Features 7-tier RBAC analytics, client-side 4-point perspective document cropping, automated PDF/20-column Excel bulk reporting, Haversine 100m dwell-time anomaly detection, and live Cloudflare GraphQL infrastructure monitoring.";
+      navigator.clipboard.writeText(text).then(() => {
+        const t = document.getElementById("toastBox");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      });
+    }
+
+    // Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
